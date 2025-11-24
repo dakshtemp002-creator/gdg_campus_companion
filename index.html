@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Campus Companion - Classroom Finder</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="header">
+    <h1>Campus Companion</h1>
+    <p>Smart Classroom Finder</p>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Find Vacant Classroom</h2>
+
+      <form id="searchForm">
+        <div class="form-row">
+          <label for="day">Day</label>
+          <select id="day" required>
+            <option value="">Select Day</option>
+            <option>Monday</option>
+            <option>Tuesday</option>
+            <option>Wednesday</option>
+            <option>Thursday</option>
+            <option>Friday</option>
+            <option>Saturday</option>
+            <option>Sunday</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label>Time</label>
+          <div class="time-row">
+            <input type="time" id="startTime" required />
+            <span>to</span>
+            <input type="time" id="endTime" required />
+          </div>
+          <button type="button" id="useNowBtn" class="secondary-btn">
+            Use Current Time (1 hour)
+          </button>
+        </div>
+
+        <div class="form-row grid-2">
+          <div>
+            <label for="building">Building (optional)</label>
+            <select id="building">
+              <option value="">Any</option>
+              <option>Block A</option>
+              <option>Block B</option>
+              <option>Block C</option>
+            </select>
+          </div>
+          <div>
+            <label for="floor">Floor (optional)</label>
+            <select id="floor">
+              <option value="">Any</option>
+              <option value="0">Ground</option>
+              <option value="1">1st</option>
+              <option value="2">2nd</option>
+              <option value="3">3rd</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row grid-2">
+          <div>
+            <label for="minCapacity">Min Capacity</label>
+            <input type="number" id="minCapacity" placeholder="e.g. 30" />
+          </div>
+          <div>
+            <label for="maxCapacity">Max Capacity</label>
+            <input type="number" id="maxCapacity" placeholder="e.g. 80" />
+          </div>
+        </div>
+
+        <button type="submit" class="primary-btn">Search Vacant Rooms</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Results</h2>
+      <div id="results"></div>
+      <p id="noResults" class="muted" style="display:none;">
+        No vacant rooms found for the selected time and filters.
+      </p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2025 Campus Companion | Task1_GDG</p>
+    <a href="admin.html">Admin: Manage Timetable</a>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
